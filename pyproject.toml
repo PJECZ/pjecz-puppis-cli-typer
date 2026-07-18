@@ -1,0 +1,31 @@
+[project]
+name = "pjecz-puppis-cli-typer"
+version = "0.1.0"
+description = "CLI para crear listados de archivos en depósitos de archivos."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "dotenv>=0.9.9",
+    "openpyxl>=3.1.5",
+    "rich>=15.0.0",
+    "typer>=0.27.0",
+]
+
+[tool.black]
+line-length = 128
+
+[tool.isort]
+line_length = 128
+profile = "black"
+
+[tool.basedpyright]
+pythonVersion = "3.14"
+typeCheckingMode = "basic"
+reportCallIssue = "hint"
+reportMissingImports = "warning"
+reportUndefinedVariable = "warning"
+exclude = ["**/tests"]
+
+[tool.ruff]
+ignore = ["F821"]
+line-length = 128
