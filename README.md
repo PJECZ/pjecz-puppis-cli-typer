@@ -97,8 +97,14 @@ Listar las pólizas de 2026
 cli listar -r polizas/2026
 ```
 
-Exportar las pólizas de 2026 a un archivo XLSX
+Exportar las pólizas a un archivo XLSX
 
 ```bash
-cli exportar -r polizas/2026
+cli exportar -r polizas
+```
+
+Exportar los informe-de-comision a un archivo XLSX
+
+```bash
+cli exportar -r informe-de-comision
 ```

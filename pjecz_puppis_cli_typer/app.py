@@ -80,12 +80,12 @@ def listar_archivos_remotos(remoto: str, bucket: str, ruta: str, recursivo: bool
 
     # Agregar URL completa a cada archivo
     for archivo in archivos:
-        nombre_archivo = archivo.get("Name", "")
-        if nombre_archivo:
+        ruta_relativa = archivo.get("Path", "")
+        if ruta_relativa:
             if ruta:
-                archivo["URL"] = f"{url_prefijo}/{ruta}/{nombre_archivo}"
+                archivo["URL"] = f"{url_prefijo}/{ruta}/{ruta_relativa}"
             else:
-                archivo["URL"] = f"{url_prefijo}/{nombre_archivo}"
+                archivo["URL"] = f"{url_prefijo}/{ruta_relativa}"
         else:
             archivo["URL"] = ""
 
@@ -110,6 +110,12 @@ def guardar_archivo_xlsx(archivos: list[dict[str, Any]], salida: Path) -> None:
         tamano_bytes = archivo.get("Size", 0) or 0
         fecha_modificacion = archivo.get("ModTime", "")
         hoja.append([url, tamano_bytes, fecha_modificacion])
+
+        # Columna URL (A) como hipervínculo
+        if url:
+            celda_url = hoja.cell(row=hoja.max_row, column=1)
+            celda_url.hyperlink = url
+            celda_url.style = "Hyperlink"
 
     # Guardar el archivo XLSX
     salida.parent.mkdir(parents=True, exist_ok=True)
